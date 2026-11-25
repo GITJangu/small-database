@@ -15,12 +15,16 @@ class catalog_schema():
 
     def __init__(self):
         optimizer_catalog = {"catalog_test1": {"new_col1": "TEXT"},
-                             "catalog_test2": {"new_col2": "TEXT"}
+                             "catalog_test2": {"new_col2": "TEXT", "new_col3": "TEXT", "new_col1": "TEXT"}
                              }
         sql_raw = "select * from catalog_test1 JOIN catalog_test2 ON catalog_test1.new_col1 = catalog_test2.new_col2 WHERE new_col1 is not null and new_col1 != 0 ORDER BY new_col1"
         self.tree = sqlglot.parse_one("select * from catalog_test1 JOIN catalog_test2 ON catalog_test1.new_col1 = catalog_test2.new_col2 WHERE new_col1 is not null and new_col1 != 0 ORDER BY new_col1", dialect="postgres")
 
-
+    def table_names(self):
+         self.optimizer_catalog = {"catalog_test1": {"new_col1": "TEXT"},
+                             "catalog_test2": {"new_col2": "TEXT", "new_col3": "TEXT", "new_col1": "TEXT"}
+                             }
+         return self.optimizer_catalog
     def rules(self):
         qualified = qualify(tree, schema=optimizer_catalog, dialect="postgres")
 
@@ -38,7 +42,8 @@ class catalog_schema():
                                   dialect="postgres",
                                   rules=[rules(qualified), rules(annotated_tree), rules(pushdown_tree), rules(normalized_tree)]
                                   )
-    
+
+   
     #def add_table(self, table_name: exp.Table | str, dialect: DialectType = postgres) -> None:
     #    pass
 
@@ -206,11 +211,74 @@ def node_tree():
 node_tree()
 
 def physical_plan():
-         table = schema.tree.find(exp.Table)
-         table2 = schema.tree.find_all(exp.Table)
-         table3 = list(table2)
-         print("table", table, "table2", table3[1])
-
+         table = ops.catalog_schema.tree.find(exp.From).this.name
+         table2 = ops.catalog_schema.tree.find(exp.Join).this.name
+         print(table, table2, "table and table2")
 
 physical_plan()
 
+def nested_loop_join():
+    table = ops.catalog_schema.tree.find(exp.From).this.name
+    table2 = ops.catalog_schema.tree.find(exp.Join).this.name
+    start_up_cost = 0
+
+    for node in ops.catalog_schema.tree.find_all(exp.Column): #Knows to pick the right column to join based on the SQL text, may need to change if the arrangement changes in the future
+            if node.table == table2:
+                 join_column = node.this.name
+    print(join_column, "join_column")
+   
+    k = schema.table_names()
+    print(k, "k")
+
+
+    print(k[table2], "k[table2]")
+    
+    if join_column in k[table2]:
+            print(join_column, "join_column in k[table2].items()")
+            print(k[table2].items(), "k[table2].items() yy")
+
+nested_loop_join()
+
+def dummy_values():
+
+     table = ops.catalog_schema.tree.find(exp.From).this.name
+     table2 = ops.catalog_schema.tree.find(exp.Join).this.name
+     column1 = ops.catalog_schema.tree.find(exp.Column).this.name
+
+
+     for node in ops.catalog_schema.tree.find_all(exp.Column): #Knows to pick the right column to join based on the SQL text, may need to change if the arrangement changes in the future
+                if node.table == table2:
+                     join_column = node.this.name
+    
+     
+     column2 = join_column
+     print(column1, column2, "column1 and column2")
+     print(table, table2, "table and table2")
+     hash_value_pair = {}
+     hash_value_no_pair = {}
+
+     #kept table to be column oriented. One row is aposition i in every columns lists. Similar to Duck DB, revisit when we determine build order storage layer, heap files of page, and row orientation.
+
+     hash_value = {"catalog_test1": {"new_col1": ["couch", "vase", "lamp"]}}
+     hash_value2 = {"catalog_test2": {"new_col1": ["House", "tower", "skyscraper"], "new_col2": ["couch", "vase", "lamp"], "new_col3": ["blanket", "pillow", "sheet"]}}
+
+    
+
+    #with dummy values need to compair pairs/values to see if they match, if they do create to pair or append that into hash_value_pair
+     print(hash_value[table][column1], "hash_value[table][column1]")
+
+    #Tables need records/rows > 1 or iteration will be of characters.
+     for check in hash_value[table][column1]:
+        for check2 in hash_value2[table2][column2]:
+            print(check,check2 ,"check")
+            if check == check2:
+                 hash_value_pair[check] = check2
+                 print(hash_value_pair, "hash_value_pair")
+            else:
+                hash_value_no_pair[check] = check2
+                print(hash_value_no_pair, "hash_value_no_pair")
+
+     return(hash_value_pair, hash_value_no_pair)
+
+
+dummy_values()

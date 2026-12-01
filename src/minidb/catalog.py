@@ -278,18 +278,26 @@ def dummy_values():
                  hash_value_no_pair[check, check2] = y
                  #print(hash_value_no_pair, "hash_value_no_pair")
 
-     print(hash_value[table][column1][hash_value_pair.items()])
 
-     #return(hash_value[table][column1][hash_value_pair.key], hash_value_no_pair)
-
+     p = list(hash_value[table].keys())
+     o = list(hash_value2[table2].keys())
+     
+     record = {}
+     for g, j in hash_value_pair.items():
+          #print(p, "g", j, "j")
+          #print(hash_value.values(), 'v')
+          for l, k in zip(p, o):
+            if hash_value[table][l][j] == hash_value2[table2][k][j]:
+                 record[hash_value[table][l][j]], hash_value2[table2][k][j] = j
+            else:
+                record[hash_value[table][l][j]] = table
+                record[hash_value2[table2][k][j]] = table2
+          print(record, 'record2')
+    #Idea for how to distinctly call each record with the same values is that we group them by table.
+    #so creating a dict within the dict grouping each record by table.
      
           
-           
-     #how to identify both records in each table
-     arr= []
-     for x, y in zip(hash_value[table][column1], hash_value2[table2][column2]):
-          if x == hash_value_pair[check] and y == hash_value_pair[check2]:
-                arr.append()
+        
 
 
 dummy_values()

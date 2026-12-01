@@ -259,26 +259,37 @@ def dummy_values():
 
      #kept table to be column oriented. One row is aposition i in every columns lists. Similar to Duck DB, revisit when we determine build order storage layer, heap files of page, and row orientation.
 
-     hash_value = {"catalog_test1": {"new_col1": ["couch", "vase", "lamp"]}}
+     hash_value = {"catalog_test1": {"new_col1": ["couch", "vase", "lamp"], "new_col2": ["paper", "pen", "pencil"]}}
      hash_value2 = {"catalog_test2": {"new_col1": ["House", "tower", "skyscraper"], "new_col2": ["couch", "vase", "lamp"], "new_col3": ["blanket", "pillow", "sheet"]}}
 
     
 
-    #with dummy values need to compair pairs/values to see if they match, if they do create to pair or append that into hash_value_pair
+     #with dummy values need to compair pairs/values to see if they match, if they do create to pair or append that into hash_value_pair
      print(hash_value[table][column1], "hash_value[table][column1]")
 
-    #Tables need records/rows > 1 or iteration will be of characters.
-     for check in hash_value[table][column1]:
-        for check2 in hash_value2[table2][column2]:
+     #Tables need records/rows > 1 or iteration will be of characters.
+     for x, check in enumerate(hash_value[table][column1]):
+        for y, check2 in enumerate(hash_value2[table2][column2]):
             print(check,check2 ,"check")
             if check == check2:
-                 hash_value_pair[check] = check2
-                 print(hash_value_pair, "hash_value_pair")
+                 hash_value_pair[check, check2] = x
+                 print(x, y, hash_value_pair, "hash_value_pair")
             else:
-                hash_value_no_pair[check] = check2
-                print(hash_value_no_pair, "hash_value_no_pair")
+                 hash_value_no_pair[check, check2] = y
+                 #print(hash_value_no_pair, "hash_value_no_pair")
 
-     return(hash_value_pair, hash_value_no_pair)
+     print(hash_value[table][column1][hash_value_pair.items()])
+
+     #return(hash_value[table][column1][hash_value_pair.key], hash_value_no_pair)
+
+     
+          
+           
+     #how to identify both records in each table
+     arr= []
+     for x, y in zip(hash_value[table][column1], hash_value2[table2][column2]):
+          if x == hash_value_pair[check] and y == hash_value_pair[check2]:
+                arr.append()
 
 
 dummy_values()

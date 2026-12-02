@@ -281,20 +281,46 @@ def dummy_values():
 
      p = list(hash_value[table].keys())
      o = list(hash_value2[table2].keys())
+     print(p, o)
      
      record = {}
      for g, j in hash_value_pair.items():
-          #print(p, "g", j, "j")
-          #print(hash_value.values(), 'v')
-          for l, k in zip(p, o):
-            if hash_value[table][l][j] == hash_value2[table2][k][j]:
-                 record[hash_value[table][l][j]], hash_value2[table2][k][j] = j
-            else:
-                record[hash_value[table][l][j]] = table
-                record[hash_value2[table2][k][j]] = table2
+          for l in p:
+                record[hash_value[table][l][j], l] = table
+          for k in o:
+                record[hash_value2[table2][k][j], k] = table2
           print(record, 'record2')
     #Idea for how to distinctly call each record with the same values is that we group them by table.
     #so creating a dict within the dict grouping each record by table.
+
+
+    #Merge Join
+
+    # we need 2 seperate positions stored in a dict. This is to accoutn for column 1 values and column 2 values.
+
+     merge_pairs = {}
+     merge_no_pairs = {}
+     for f, t in enumerate(hash_value[table][column1]):
+          for y, u in enumerate(hash_value2[table2][column2]):
+               if f == y:
+                    merge_pairs[f, y] = t, u
+               else: 
+                    merge_no_pairs[f, y] = t, u
+
+     print(merge_pairs)
+
+     merge = {}
+     sorted_column1 = sorted(hash_value[table][column1])
+     sorted_column2 = sorted(hash_value2[table2][column2])
+     for pair,position_pair in merge_pairs.items():
+        print(pair, position_pair)
+        #for sc, psc in p:
+        #    for sc2, psc2 in o:
+        #        if sc == sc2:
+               # merge[hash_value[table][column1][]]     
+        #            print(sorted_column1, sorted_column2, psc, psc2, "kkekekek")
+
+
      
           
         

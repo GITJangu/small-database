@@ -281,7 +281,7 @@ def dummy_values():
 
      p = list(hash_value[table].keys())
      o = list(hash_value2[table2].keys())
-     print(p, o)
+     print(p, o, "po")
      
      record = {}
      for g, j in hash_value_pair.items():
@@ -303,18 +303,29 @@ def dummy_values():
      for f, t in enumerate(hash_value[table][column1]):
           for y, u in enumerate(hash_value2[table2][column2]):
                if f == y:
-                    merge_pairs[f, y] = t, u
+                    merge_pairs[t, u] = [f, table], [y, table2]
                else: 
-                    merge_no_pairs[f, y] = t, u
+                    merge_no_pairs[t, u] = [f, table], [y, table2]
 
      print(merge_pairs)
 
+    
      merge = {}
      sorted_column1 = sorted(hash_value[table][column1])
      sorted_column2 = sorted(hash_value2[table2][column2])
      for pair,position_pair in merge_pairs.items():
         print(pair, position_pair)
-        #for sc, psc in p:
+        for sc in p:
+             for ml, lp in position_pair:
+                    print(ml, 'ml', lp, 'lp')
+                    if lp == table:
+                        #print(position_pair[ml])
+                        merge[hash_value[table][sc][ml], sc] = table
+        for oo in o:
+             for mo, lo in position_pair:
+                  if lp == table2:
+                        merge[hash_value2[table2][oo][mo], oo] = table2
+     print(merge)
         #    for sc2, psc2 in o:
         #        if sc == sc2:
                # merge[hash_value[table][column1][]]     

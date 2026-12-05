@@ -335,29 +335,63 @@ def dummy_values():
 
 
 
-     def hash_join():
-          hash_value_pair = {}
-          hash_value_no_pair = {}
-
-          #kept table to be column oriented. One row is aposition i in every columns lists. Similar to Duck DB, revisit when we determine build order storage layer, heap files of page, and row orientation.
-
-          hash_value = {"catalog_test1": {"new_col1": ["couch", "vase", "lamp"], "new_col2": ["paper", "pen", "pencil"]}}
-          hash_value2 = {"catalog_test2": {"new_col1": ["House", "tower", "skyscraper"], "new_col2": ["couch", "vase", "lamp"], "new_col3": ["blanket", "pillow", "sheet"]}}
-
-          #Calculate 2 ^ n for how many buckets you want
-          n = int
-          execChooseHashTableSize = 2**n
-          n = 3
-          for i in execChooseHashTableSize:
-            print(execChooseHashTableSize, "execChooseHashTableSize")
-
-          #Build phase - all tuples of inner table inserted into hash table
-
-
-          #Proble fast - outter table tupes are compared to hash slots and joined if the join condition is satisfied.
-     
-          
+def hash_join():
+    table = ops.catalog_schema.tree.find(exp.From).this.name
+    table2 = ops.catalog_schema.tree.find(exp.Join).this.name
+    column1 = ops.catalog_schema.tree.find(exp.Column).this.name
+    
+    
+    for node in ops.catalog_schema.tree.find_all(exp.Column): #Knows to pick the right column to join based on the SQL text, may need to change if the arrangement changes in the future
+            if node.table == table2:
+                    join_column = node.this.name
         
+         
+    column2 = join_column
+    hash_value_pair = {}
+    hash_value_no_pair = {}
+
+    #kept table to be column oriented. One row is aposition i in every columns lists. Similar to Duck DB, revisit when we determine build order storage layer, heap files of page, and row orientation.
+
+    hash_value = {"catalog_test1": {"new_col1": ["couch", "vase", "lamp"], "new_col2": ["paper", "pen", "pencil"]}}
+    hash_value2 = {"catalog_test2": {"new_col1": ["House", "tower", "skyscraper"], "new_col2": ["couch", "vase", "lamp"], "new_col3": ["blanket", "pillow", "sheet"]}}
+
+    #Calculate 2 ^ n for how many buckets you want
+    #Slot numbers are creted based on 2^n and computed everytime you need it.
+    #Slot numbers are computed on the inner and outer table based on a built in function that takes a value into a bigger integer
+        #and squeezes integer into the range 0 to n_slots - 1.
+    n = int
+    n = 3
+    execChooseHashTableSize = 2**n
+    n = 3
+
+    print(execChooseHashTableSize, "execChooseHashTableSize")
+
+    print(hash_value2[table2].keys(), "hash_value2[table2]")
+    hash_slot = {}
+    o = list(hash_value2[table2].keys())
+    #Build phase - all tuples of inner table inserted into hash table
+    for l, m in (hash_value2[table2].items()):
+        for x, y in enumerate(o):
+            for z, w in enumerate(hash_value2[table2][y]):
+                print(l, m, x, y , "l, m, x, y")
+
+                #Need to figure out how do we iterate through every element of the inner table to prorperly assume the hash value
+                
+                #print(hash_value2[table2].keys(), "hash_value2[table2][y][x]")
+                hash_num2 = hash(hash_value2[table2][y][x]) % execChooseHashTableSize
+                hash_slot[hash_value2[table2][y][x], y] = hash_num2
+                #print(hash_slot)
+                #print(hash_num2)
+                #print(hash_value2[table2][y][x], "value of inner table")
+
+        #duplicates are okay to hold in buckets and hash slots, just need a way to identify them and their position when compared to other values
+
+
+
+    #Proble fast - outter table tupes are compared to hash slots and joined if the join condition is satisfied.
+     
+    
 
 
 dummy_values()
+hash_join()

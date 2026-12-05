@@ -309,29 +309,52 @@ def dummy_values():
 
      print(merge_pairs)
 
-    
+
+     #create the merge hash where records are going to be identified for their table based on mergeed_pairs and columns are sorted for merge join.
      merge = {}
      sorted_column1 = sorted(hash_value[table][column1])
      sorted_column2 = sorted(hash_value2[table2][column2])
+
+     #this allows for elements to identify values and keys. Mainly for merged pairs pair and position
      for pair,position_pair in merge_pairs.items():
         print(pair, position_pair)
+        # create a double loop, one that iterates through the listable columns because to pull every record in the position of the same index to identify an entire row we need to iterate through every column.
         for sc in p:
+             #This loop identifies the index and the table in the position pair, this is needed for the elements indexed position.
              for ml, lp in position_pair:
                     print(ml, 'ml', lp, 'lp')
                     if lp == table:
                         #print(position_pair[ml])
+                        #adds the hashvalue that matches the associated table with the proper index and column with table as a unique identifier.
                         merge[hash_value[table][sc][ml], sc] = table
         for oo in o:
              for mo, lo in position_pair:
                   if lp == table2:
                         merge[hash_value2[table2][oo][mo], oo] = table2
      print(merge)
-        #    for sc2, psc2 in o:
-        #        if sc == sc2:
-               # merge[hash_value[table][column1][]]     
-        #            print(sorted_column1, sorted_column2, psc, psc2, "kkekekek")
 
 
+
+     def hash_join():
+          hash_value_pair = {}
+          hash_value_no_pair = {}
+
+          #kept table to be column oriented. One row is aposition i in every columns lists. Similar to Duck DB, revisit when we determine build order storage layer, heap files of page, and row orientation.
+
+          hash_value = {"catalog_test1": {"new_col1": ["couch", "vase", "lamp"], "new_col2": ["paper", "pen", "pencil"]}}
+          hash_value2 = {"catalog_test2": {"new_col1": ["House", "tower", "skyscraper"], "new_col2": ["couch", "vase", "lamp"], "new_col3": ["blanket", "pillow", "sheet"]}}
+
+          #Calculate 2 ^ n for how many buckets you want
+          n = int
+          execChooseHashTableSize = 2**n
+          n = 3
+          for i in execChooseHashTableSize:
+            print(execChooseHashTableSize, "execChooseHashTableSize")
+
+          #Build phase - all tuples of inner table inserted into hash table
+
+
+          #Proble fast - outter table tupes are compared to hash slots and joined if the join condition is satisfied.
      
           
         

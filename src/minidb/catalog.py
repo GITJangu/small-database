@@ -372,24 +372,30 @@ def hash_join():
     #Build phase - all tuples of inner table inserted into hash table
     for l, m in (hash_value2[table2].items()):
         for x, y in enumerate(o):
-            for z, w in enumerate(hash_value2[table2][y]):
-                print(l, m, x, y , "l, m, x, y")
-
                 #Need to figure out how do we iterate through every element of the inner table to prorperly assume the hash value
                 
-                #print(hash_value2[table2].keys(), "hash_value2[table2][y][x]")
-                hash_num2 = hash(hash_value2[table2][y][x]) % execChooseHashTableSize
-                hash_slot[hash_value2[table2][y][x], y] = hash_num2
-                #print(hash_slot)
-                #print(hash_num2)
-                #print(hash_value2[table2][y][x], "value of inner table")
+            #loops iterate through each column takes the value and computes hash value, store col, record with hash value as key
+            for i in hash_value2[table2][y]:
+                print(i, "i")
+                hash_num2 = hash(i) % execChooseHashTableSize
+                hash_slot[i, y] = hash_num2
+                print(hash_slot, "hash_slot")
 
         #duplicates are okay to hold in buckets and hash slots, just need a way to identify them and their position when compared to other values
 
 
 
     #Proble fast - outter table tupes are compared to hash slots and joined if the join condition is satisfied.
-     
+    p = list(hash_value[table].keys())
+    for z, w in (hash_value[table].items()):
+         for u, t in enumerate(p):
+              for r in hash_value[table][t]:
+                   hash_num = hash(r) % execChooseHashTableSize
+                   for k, v in hash_slot.items():
+                        if hash_num == v:
+                             
+
+    
     
 
 

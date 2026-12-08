@@ -386,13 +386,16 @@ def hash_join():
 
 
     #Proble fast - outter table tupes are compared to hash slots and joined if the join condition is satisfied.
+    hash_slot2 = {}
     p = list(hash_value[table].keys())
     for z, w in (hash_value[table].items()):
          for u, t in enumerate(p):
               for r in hash_value[table][t]:
                    hash_num = hash(r) % execChooseHashTableSize
                    for k, v in hash_slot.items():
-                        if hash_num == v:
+                        if hash_num == v and k[0] == r:
+                            hash_slot2[r, t] = hash_num
+                            print(hash_slot2, "hash_slot2")
                              
 
     

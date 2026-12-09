@@ -378,14 +378,15 @@ def hash_join():
             for i in hash_value2[table2][y]:
                 print(i, "i")
                 hash_num2 = hash(i) % execChooseHashTableSize
-                hash_slot[i, y] = hash_num2
+                hash_slot[i, table2] = hash_num2
                 print(hash_slot, "hash_slot")
 
         #duplicates are okay to hold in buckets and hash slots, just need a way to identify them and their position when compared to other values
 
 
 
-    #Proble fast - outter table tupes are compared to hash slots and joined if the join condition is satisfied.
+    #Proble phase ast - outter table tupes are compared to hash slots and joined if the join condition is satisfied.
+    merge_hash = {}
     hash_slot2 = {}
     p = list(hash_value[table].keys())
     for z, w in (hash_value[table].items()):
@@ -394,10 +395,14 @@ def hash_join():
                    hash_num = hash(r) % execChooseHashTableSize
                    for k, v in hash_slot.items():
                         if hash_num == v and k[0] == r:
-                            hash_slot2[r, t] = hash_num
+                            hash_slot2[r, table] = hash_num
                             print(hash_slot2, "hash_slot2")
                              
-
+    for p, o in hash_slot2.items():
+         for kz, vz in hash_slot.items():
+              if o == vz and p[0] == kz[0]:
+                   merge_hash[p, o] = kz, vz
+                   print(merge_hash, "merge_hash")
     
     
 

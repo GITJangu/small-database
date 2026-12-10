@@ -409,3 +409,45 @@ def hash_join():
 
 dummy_values()
 hash_join()
+
+
+
+def computation_cost(self):
+        pass
+
+        #planner Cost Constants, all defaults
+        seq_page_cost = 1 
+        #raising random_page_cost make index scans more expensive, lowering makes index scans cheaper. Raise or lower both values together to change important of disk I/O relative to CPU costs.
+        random_page_cost = 4 # non-sequentially-fetched disk page.
+
+        #NOT sensible to set random_page_cost to a value less than seq_page_cost, 
+
+        #set planner's estimate of the cost of processing each row during a query
+        cpu_tuple_cost = 0.01 # cost of processing each row of a query
+
+        #set planners estimate of the cost of processing each index during an index scan.
+        cpu_index_tuple_cost = 0.005 # cost of processing each index entry during an index scan
+
+        #Set planners estimate cost of processing each operator or function call during a query.
+        cpu_operator_cost = 0.0025 # cost of processing each operator or function call
+
+        #Set the planners estimate of the cost of launching parallel worker process
+        parallel_setup_cost = 1000 # cost of launching parallel worker process
+
+        #sets the planners estimate of the cost of transferring one tuple from a parallel worker process to another process
+        parallel_tuple_cost = 0.1 # cost of transferring one tuple from a parallel worker process to another process
+
+        #Sets the minimum number of table data that must be scanned in order for parallel scan to be considered. Amount of table data scanned is always equal to the size of the table. When indexs are used, amount of table data scanned will normally be less.
+        min_parallel_table_scan_size = 8
+
+        #sets the minimum number of index data that must be scanned in order for a parallel scan to be considered. Parallel index scan won't touch the entire table only the amount of pages the planner believes will be touched.
+        min_parallel_index_scan_size = 512
+
+
+        #Sets the planners assumptions about effective size of the disk cache that is available to a single query. This is factored into estimates of the cost of using an index, higher value makes it more likely index scan will be used
+        #lower value will make it more likely sequential scans will be used. 
+        effective_cache_size = 4 
+
+        #sets minimum average group size required to consider applying eager aggregation.
+        min_eager_agg_group_size = 8
+        

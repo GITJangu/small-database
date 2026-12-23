@@ -237,6 +237,8 @@ def nested_loop_join():
             print(join_column, "join_column in k[table2].items()")
             print(k[table2].items(), "k[table2].items() yy")
 
+
+
 nested_loop_join()
 
 def dummy_values():
@@ -290,6 +292,85 @@ def dummy_values():
           for k in o:
                 record[hash_value2[table2][k][j], k] = table2
           print(record, 'record2')
+
+     count = 0
+     count_arr = []
+     pages = 8 # 8kb bc of postgres
+
+     #column width table 1
+
+     for jl, k in enumerate(p):
+        for cwt in hash_value[table][k]:
+            for chars in list(cwt):
+                    count += 1
+            count_arr.append(count)
+     print(count_arr)
+     print(max(range(len(count_arr))) + 1)
+
+     max_i = 0
+     i = count_arr[0]
+     for i in count_arr:
+          if i > max_i:
+               max_i = i
+          else:
+               continue
+     print(max_i)
+
+     kol = max_i / (max(range(len(count_arr))) + 1)
+     print(kol)
+
+     column_width_table1 = kol
+
+     #column_width_table2
+
+     count2 = 0
+     count_arr2 = []
+     for jl2, k2 in enumerate(o):
+        for cwt2 in hash_value2[table2][k2]:
+            for chars2 in list(cwt2):
+                    count2 += 1
+            count_arr2.append(count2)
+     print(count_arr2)
+     print(max(range(len(count_arr2))) + 1)
+     
+     max_i2 = 0
+     i2 = count_arr2[0]
+     for i2 in count_arr2:
+        if i2 > max_i2:
+            max_i2 = i2
+        else:
+            continue
+     print(max_i2)
+
+     kol2 = max_i2 / (max(range(len(count_arr2))) + 1)
+     print(kol2)
+
+     total_tuples_table1 = len(hash_value["new_col1"]) + len(hash_value["new_col2"])
+     total_tuples_table2 = len(hash_value2["new_col1"]) + len(hash_value2["new_col2"]) + len(hash_value["new_col3"])
+     pages = 8 # 8kb bc of postgres
+     column_width_table1 = max_i
+     column_width_table2 = max_i2
+     per_row_header = 24
+     tuple_size_table1 = column_width_table1 + per_row_header
+     tuple_size_table2 = column_width_table2 + per_row_header
+     tuples_per_page1 = pages / tuple_size_table1
+     tuples_per_page2 = pages / tuple_size_table2
+     total_tuples_in_table1 = pages * total_tuples_in_table1
+     total_tuples_in_table2 = pages * total_tuples_in_table2
+     total_pages_in_table1 = total_tuples_table1 / tuples_per_page1
+     total_pages_in_table2 = total_tuples_table2 / tuples_per_page2
+
+
+     """""
+    tuple_size # sum of column widths + a per row header
+                        #postgres has fixed width columns In Postgres, for example, integer is 4 bytes, bigint 8, boolean 1, date 4, and double precision 8.
+                        #Planners use an average width taken from data in terms of bytes. x + 1 for anything up to 126 bytes
+                        #The row header is per-row bookkeeping the storage layer adds: visibility info, a null bitmap, and alignment padding. In Postgres it's a 23/24 bytes
+    
+            tuples_per_page # page size / tuple size
+            pages_per_table = number of tuples / tuples per page, Note pages are usually 4 - 8 kb
+            """
+ 
     #Idea for how to distinctly call each record with the same values is that we group them by table.
     #so creating a dict within the dict grouping each record by table.
 
@@ -317,12 +398,12 @@ def dummy_values():
 
      #this allows for elements to identify values and keys. Mainly for merged pairs pair and position
      for pair,position_pair in merge_pairs.items():
-        print(pair, position_pair)
+        #print(pair, position_pair)
         # create a double loop, one that iterates through the listable columns because to pull every record in the position of the same index to identify an entire row we need to iterate through every column.
         for sc in p:
              #This loop identifies the index and the table in the position pair, this is needed for the elements indexed position.
              for ml, lp in position_pair:
-                    print(ml, 'ml', lp, 'lp')
+                    #print(ml, 'ml', lp, 'lp')
                     if lp == table:
                         #print(position_pair[ml])
                         #adds the hashvalue that matches the associated table with the proper index and column with table as a unique identifier.
@@ -331,7 +412,7 @@ def dummy_values():
              for mo, lo in position_pair:
                   if lp == table2:
                         merge[hash_value2[table2][oo][mo], oo] = table2
-     print(merge)
+     #####print(merge)
 
 
 
@@ -364,9 +445,9 @@ def hash_join():
     execChooseHashTableSize = 2**n
     n = 3
 
-    print(execChooseHashTableSize, "execChooseHashTableSize")
+    #print(execChooseHashTableSize, "execChooseHashTableSize")
 
-    print(hash_value2[table2].keys(), "hash_value2[table2]")
+    #print(hash_value2[table2].keys(), "hash_value2[table2]")
     hash_slot = {}
     o = list(hash_value2[table2].keys())
     #Build phase - all tuples of inner table inserted into hash table
@@ -376,10 +457,10 @@ def hash_join():
                 
             #loops iterate through each column takes the value and computes hash value, store col, record with hash value as key
             for i in hash_value2[table2][y]:
-                print(i, "i")
+                #print(i, "i")
                 hash_num2 = hash(i) % execChooseHashTableSize
                 hash_slot[i, table2] = hash_num2
-                print(hash_slot, "hash_slot")
+                #print(hash_slot, "hash_slot")
 
         #duplicates are okay to hold in buckets and hash slots, just need a way to identify them and their position when compared to other values
 
@@ -396,7 +477,7 @@ def hash_join():
                    for k, v in hash_slot.items():
                         if hash_num == v and k[0] == r:
                             hash_slot2[r, table] = hash_num
-                            print(hash_slot2, "hash_slot2")
+                            #print(hash_slot2, "hash_slot2")
                              
     for p, o in hash_slot2.items():
          for kz, vz in hash_slot.items():
@@ -411,12 +492,13 @@ dummy_values()
 hash_join()
 
 
-
+"""""
 def computation_cost(self):
         pass
 
         #planner Cost Constants, all defaults
-        seq_page_cost = 1 
+        seq_page_cost = 1
+
         #raising random_page_cost make index scans more expensive, lowering makes index scans cheaper. Raise or lower both values together to change important of disk I/O relative to CPU costs.
         random_page_cost = 4 # non-sequentially-fetched disk page.
 
@@ -443,11 +525,58 @@ def computation_cost(self):
         #sets the minimum number of index data that must be scanned in order for a parallel scan to be considered. Parallel index scan won't touch the entire table only the amount of pages the planner believes will be touched.
         min_parallel_index_scan_size = 512
 
-
         #Sets the planners assumptions about effective size of the disk cache that is available to a single query. This is factored into estimates of the cost of using an index, higher value makes it more likely index scan will be used
         #lower value will make it more likely sequential scans will be used. 
         effective_cache_size = 4 
 
         #sets minimum average group size required to consider applying eager aggregation.
         min_eager_agg_group_size = 8
-        
+
+        #General Equations
+
+        #Read R once, then do one index lookup into S for each R tuple, A lookup costs about 1.2 I/Os with a hash index or 2-4 with a B+ tree, plus fetching the matching typles
+        nested_cost = M +(p_R * M) * lookup_cost
+
+        #Sorting costs about 2 * pages * passess. With two passes each, the total is about 5(M+N).
+        sort_merge = sort(R) + sort(S) + (M + N)
+
+        #partitioning reads and writes both tables, 2(M+N)
+        hash_cost = 3(M+N)
+
+        #variables
+
+        M = number_of_pages_in_R
+        N = number_of_pages_in_S
+        p_R = number_of_R_tuples_in_1_page. #p_R*M is the total number of tuples in R
+        B #number of buffer pages, meaning how many pages of memory the join is allowed to use at once
+
+        Index_nested_loop_var
+
+        M # reading R from start to finish
+        p_R*M # one index lookup into S for every tuple in R
+        lookup_cost #finding the match in the index, about 1.2 I/Os for a hash index, or 2-4 for a B+ tree
+                    #fetching the matching S tuples. With clustered index, all matches sit so it's 1 more I/O. Unclustered, costs one I/O for each matching tuple.
+
+        Sort_merge_var
+
+        sort(R) # 2 * M * passes - each pass of the eternal sort reads every page of R and writes it back out
+        passes # how many times the sort goes over the data, depends on B. with enough memory sort takes 2 passes which gives 4M
+        M + N # Merge phase reads each sorted table once, holds when join keys are mostly unique. If many tuples share the same key, inner side has to be rescanned.
+        5(M+N) vs 3(M+N) # 5 is two full sorts plus merge, 3 comes from combining the final sort pass with the merge which avoids writing the sorted output.
+
+        Hash_var
+
+        2(M+N) # partitioning phase, each table is read once and hashed into partitions
+        M+N # probing phase. Each pair of matching partitions is read back.
+
+        #Number of pages
+
+        tuple_size # sum of column widths + a per row header
+                    #postgres has fixed width columns In Postgres, for example, integer is 4 bytes, bigint 8, boolean 1, date 4, and double precision 8.
+                    #Planners use an average width taken from data in terms of bytes. x + 1 for anything up to 126 bytes
+                    #The row header is per-row bookkeeping the storage layer adds: visibility info, a null bitmap, and alignment padding. In Postgres it's a 23/24 bytes
+
+        tuples_per_page # page size / tuple size
+        total_tuples_in_table # pages * tuples per page
+        pages_per_table # number of tuples / tuples per page, Note pages are usually 4 - 8 kb
+        """
